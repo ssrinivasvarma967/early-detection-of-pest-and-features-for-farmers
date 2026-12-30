@@ -273,14 +273,13 @@ if (detectButton) {
                    SEND IMAGE TO BACKEND
                 ================================= */
 
-                const response =
-                    await fetch(
-                        "http://127.0.0.1:8000/predict",
-                        {
-                            method: "POST",
-                            body: formData
-                        }
-                    );
+                const response = await fetch(
+    "https://agrinethra-backend.onrender.com/predict",
+    {
+        method: "POST",
+        body: formData
+    }
+);
 
 
                 if (!response.ok) {
@@ -824,14 +823,13 @@ async function getWeather(
 
     try {
 
-        const response =
-            await fetch(
-                "http://127.0.0.1:8000/weather"
-                + "?latitude="
-                + latitude
-                + "&longitude="
-                + longitude
-            );
+       const response = await fetch(
+    "https://agrinethra-backend.onrender.com/weather"
+    + "?latitude="
+    + latitude
+    + "&longitude="
+    + longitude
+);
 
 
         if (!response.ok) {
@@ -2287,7 +2285,7 @@ async function runDemoMode() {
 
         const response =
             await fetch(
-                "http://127.0.0.1:8000/predict-demo"
+                "https://agrinethra-backend.onrender.com/predict-demo"
             );
 
 

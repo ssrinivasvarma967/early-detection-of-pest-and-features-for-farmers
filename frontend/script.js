@@ -2500,7 +2500,51 @@ async function runDemoMode() {
     }
 
 }
+const chatToggleBtn = document.getElementById("chat-toggle-btn");
+const chatCloseBtn = document.getElementById("chat-close-btn");
+const chatWindow = document.getElementById("chat-window");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatMessages = document.getElementById("chat-messages");
 
+chatToggleBtn.addEventListener("click", () => {
+  chatWindow.classList.toggle("chat-hidden");
+});
+
+chatCloseBtn.addEventListener("click", () => {
+  chatWindow.classList.add("chat-hidden");
+});
+
+function appendChatMessage(text, sender) {
+  const div = document.createElement("div");
+  div.className = `chat-msg ${sender}`;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return div;
+}
+
+chatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const message = chatInput.value.trim();
+  if (!message) return;
+
+  appendChatMessage(message, "user");
+  chatInput.value = "";
+  const loadingMsg = appendChatMessage("Thinking...", "bot");
+
+  try {
+    const response = await fetch("https://agrinethra-backend.onrender.com/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+    const data = await response.json();
+    loadingMsg.textContent = data.reply || "No response received.";
+  } catch (err) {
+    loadingMsg.textContent = "Could not reach the assistant. Please try again.";
+  }
+});
 
 /* ==========================================
    END OF AGRINETHRA SCRIPT

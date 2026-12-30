@@ -233,3 +233,39 @@ def predict_demo():
         "what_to_do": advisory["what_to_do"],
         "prevention": advisory["prevention"]
     }
+import os
+from pydantic import BaseModel
+from google import genai
+from google.genai import types
+
+# Initialize Gemini client (automatically reads GEMINI_API_KEY from Render env)
+gemini_client = genai.Client()
+
+class ChatRequest(BaseModel):
+    message: str
+    context: str = ""  # Optional: pass the latest detected pest or weather info
+
+@app.post("/chat")
+async def chat_with_bot(req: ChatRequest):
+    system_prompt = (
+        "You are AgriRakshak AI, a helpful farming and crop-pest assistant. "
+        "Give practical, concise, easy-to-understand advice for farmers. "
+        "Reply in the same language the user writes in."
+    )
+    user_prompt = req.message
+    if req.context:
+        user_prompt = f"Context from scan/weather: {req.context}\n\nFarmer's question: {req.message}"
+
+    try:
+        response = gemini_client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=user_prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                temperature=0.4,
+                max_output_tokens=400,
+            ),
+        )
+        return {"reply": response.text}
+    except Exception as e:
+        return {"reply": f"Sorry, I couldn't process that right now. Error: {str(e)}"}

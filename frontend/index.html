@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AgriNethra</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+<div class="language-selector">
+
+    <label for="languageSelect">
+        🌐 Language
+    </label>
+
+    <select id="languageSelect">
+
+        <option value="en">English</option>
+        <option value="as">অসমীয়া</option>
+        <option value="bn">বাংলা</option>
+        <option value="brx">बड़ो</option>
+        <option value="doi">डोगरी</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="hi">हिन्दी</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ks">कॉशुर / کٲشُر</option>
+        <option value="kok">कोंकणी</option>
+        <option value="mai">मैथिली</option>
+        <option value="ml">മലയാളം</option>
+        <option value="mni">মেইতেই</option>
+        <option value="mr">मराठी</option>
+        <option value="ne">नेपाली</option>
+        <option value="or">ଓଡ଼ିଆ</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+        <option value="sa">संस्कृतम्</option>
+        <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
+        <option value="sd">سنڌي</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="ur">اردو</option>
+
+    </select>
+
+</div>
+
+
+    <!-- ================================
+         NAVBAR
+    ================================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🌱 AgriNethra
+        </div>
+
+        <div class="tagline">
+            Smart Crop Health Assistant
+        </div>
+
+    </header>
+
+<!-- ==========================================
+     SYSTEM STATUS
+========================================== -->
+
+<section class="system-status">
+
+    <div class="status-item">
+        <span class="status-dot"></span>
+        <span>AI Detection Online</span>
+    </div>
+
+    <div class="status-item">
+        <span class="status-dot"></span>
+        <span>Weather Service Online</span>
+    </div>
+
+    <div class="status-item">
+        <span class="status-dot"></span>
+        <span>Voice Assistant Ready</span>
+    </div>
+
+</section>
+
+<!-- ==========================================
+     SIH DEMO MODE
+========================================== -->
+
+<section class="demo-section">
+
+    <div class="demo-header">
+        <div>
+            <h2>🚀 SIH Demo Mode</h2>
+            <p class="section-description">
+                Quickly demonstrate AgriNethra's complete detection workflow.
+            </p>
+        </div>
+
+        <button
+            id="demoModeButton"
+            class="demo-button"
+            type="button"
+        >
+            ▶ Run Demo
+        </button>
+    </div>
+
+    <div id="demoStatus" class="demo-status">
+        Demo ready
+    </div>
+
+</section>
+
+
+    <!-- ================================
+         MAIN
+    ================================= -->
+
+    <main class="container">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>
+                Protect Your Crops with AI
+            </h1>
+
+            <p>
+                Select your crop, upload an image,
+                and let AgriNethra analyze its health.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================================
+             CROP SELECTION
+        ================================= -->
+
+        <section class="crop-section">
+
+            <h2>
+                🌱 Select Your Crop
+            </h2>
+
+            <p class="section-description">
+                Choose the crop you want to analyze.
+            </p>
+
+
+            <div class="crop-grid">
+
+
+                <!-- TOMATO -->
+
+                <button
+                    class="crop-card active"
+                    data-crop="Tomato"
+                >
+
+                    <div class="crop-icon">
+                        🍅
+                    </div>
+
+                    <div class="crop-name">
+                        Tomato
+                    </div>
+
+                    <div class="crop-status ready">
+                        ✓ AI Ready
+                    </div>
+
+                </button>
+
+
+
+                <!-- RICE -->
+
+                <button
+                    class="crop-card disabled"
+                    data-crop="Rice"
+                    disabled
+                >
+
+                    <div class="crop-icon">
+                        🌾
+                    </div>
+
+                    <div class="crop-name">
+                        Rice
+                    </div>
+
+                    <div class="crop-status">
+                        Coming Soon
+                    </div>
+
+                </button>
+
+
+
+                <!-- COTTON -->
+
+                <button
+                    class="crop-card disabled"
+                    data-crop="Cotton"
+                    disabled
+                >
+
+                    <div class="crop-icon">
+                        🌿
+                    </div>
+
+                    <div class="crop-name">
+                        Cotton
+                    </div>
+
+                    <div class="crop-status">
+                        Coming Soon
+                    </div>
+
+                </button>
+
+
+
+                <!-- CHILLI -->
+
+                <button
+                    class="crop-card disabled"
+                    data-crop="Chilli"
+                    disabled
+                >
+
+                    <div class="crop-icon">
+                        🌶️
+                    </div>
+
+                    <div class="crop-name">
+                        Chilli
+                    </div>
+
+                    <div class="crop-status">
+                        Coming Soon
+                    </div>
+
+                </button>
+
+
+
+                <!-- GROUNDNUT -->
+
+                <button
+                    class="crop-card disabled"
+                    data-crop="Groundnut"
+                    disabled
+                >
+
+                    <div class="crop-icon">
+                        🌱
+                    </div>
+
+                    <div class="crop-name">
+                        Groundnut
+                    </div>
+
+                    <div class="crop-status">
+                        Coming Soon
+                    </div>
+
+                </button>
+
+
+
+                <!-- MAIZE -->
+
+                <button
+                    class="crop-card disabled"
+                    data-crop="Maize"
+                    disabled
+                >
+
+                    <div class="crop-icon">
+                        🌽
+                    </div>
+
+                    <div class="crop-name">
+                        Maize
+                    </div>
+
+                    <div class="crop-status">
+                        Coming Soon
+                    </div>
+
+                </button>
+
+            </div>
+
+
+            <!-- SELECTED CROP -->
+
+            <div
+                id="selectedCrop"
+                class="selected-crop"
+            >
+
+                Selected crop:
+
+                <strong>
+                    Tomato
+                </strong>
+
+            </div>
+
+        </section>
+
+<!-- ================================
+     LOCATION & WEATHER
+================================ -->
+
+<section class="weather-section">
+
+    <h2>
+        📍 Local Crop Conditions
+    </h2>
+
+    <p class="section-description">
+        Get weather information and crop risk
+        for your current location.
+    </p>
+
+
+    <button
+        id="locationButton"
+        class="location-button"
+    >
+        📍 Use My Location
+    </button>
+
+
+    <div
+        id="locationStatus"
+        class="location-status"
+    >
+        Location not detected
+    </div>
+
+
+    <!-- Weather Dashboard -->
+
+    <div
+        id="weatherDashboard"
+        class="weather-dashboard"
+    >
+
+        <div class="weather-card">
+
+            <div class="weather-icon">
+                🌡️
+            </div>
+
+            <div>
+
+                <span>
+                    Temperature
+                </span>
+
+                <strong id="temperature">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="weather-card">
+
+            <div class="weather-icon">
+                💧
+            </div>
+
+            <div>
+
+                <span>
+                    Humidity
+                </span>
+
+                <strong id="humidity">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="weather-card">
+
+            <div class="weather-icon">
+                🌧️
+            </div>
+
+            <div>
+
+                <span>
+                    Rain
+                </span>
+
+                <strong id="rain">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="weather-card">
+
+            <div class="weather-icon">
+                💨
+            </div>
+
+            <div>
+
+                <span>
+                    Wind
+                </span>
+
+                <strong id="wind">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Crop Risk -->
+
+    <div
+        id="riskCard"
+        class="risk-card"
+    >
+
+        <div class="risk-title">
+            ⚠️ Crop Disease Risk
+        </div>
+
+        <div
+            id="riskLevel"
+            class="risk-level"
+        >
+            Waiting for analysis
+        </div>
+
+        <p id="riskMessage">
+            Detect a disease and provide your
+            location to calculate weather-based risk.
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- ================================
+             DISEASE DETECTION
+        ================================= -->
+
+        <section class="upload-card">
+
+
+            <h2>
+                🔬 Crop Disease Detection
+            </h2>
+
+
+            <p class="instruction">
+                Upload a clear image of a tomato leaf
+            </p>
+
+
+
+            <!-- UPLOAD -->
+
+            <div class="upload-area">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                >
+
+
+                <label
+                    for="imageInput"
+                    class="upload-button"
+                >
+
+                    📷 Choose Leaf Image
+
+                </label>
+
+
+                <p id="fileName">
+                    No image selected
+                </p>
+
+            </div>
+
+
+
+            <!-- PREVIEW -->
+
+            <div class="preview-container">
+
+                <img
+                    id="imagePreview"
+                    src=""
+                    alt="Selected crop image"
+                >
+
+            </div>
+
+
+
+            <!-- DETECT -->
+
+            <button
+                id="detectButton"
+            >
+
+                🔍 Detect Disease
+
+            </button>
+
+
+
+            <!-- LOADING -->
+
+            <div id="loading">
+
+                🔄 Analyzing crop image...
+
+            </div>
+
+
+
+            <!-- ================================
+                 RESULT
+            ================================= -->
+
+            <div id="result">
+
+
+                <div class="result-header">
+
+                    <h2>
+                        🔬 Detection Result
+                    </h2>
+
+                </div>
+
+
+
+                <!-- DISEASE -->
+
+                <div class="result-main">
+
+                    <div class="disease-name">
+
+                        <span>
+                            🍅
+                        </span>
+
+                        <strong id="disease">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="confidence">
+
+                        Confidence:
+
+                        <strong id="confidence">
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEVERITY -->
+
+                <div
+                    id="severityBox"
+                    class="severity-box"
+                >
+
+                    <span>
+                        ⚠️ Severity
+                    </span>
+
+                    <strong id="severity">
+                    </strong>
+
+                </div>
+
+
+
+                <!-- SUMMARY -->
+
+                <div class="advisory-section">
+
+                    <h3>
+                        ℹ️ About this condition
+                    </h3>
+
+                    <p id="summary">
+                    </p>
+
+                </div>
+
+
+
+                <!-- WHAT TO DO -->
+
+                <div class="advisory-section">
+
+                    <h3>
+                        💡 What to do
+                    </h3>
+
+                    <ul id="whatToDo">
+                    </ul>
+
+                </div>
+
+
+
+                <!-- PREVENTION -->
+
+                <div class="advisory-section">
+
+                    <h3>
+                        🛡️ Prevention
+                    </h3>
+
+                    <ul id="prevention">
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            AgriNethra • AI-powered crop health assistance
+        </p>
+
+    </footer>
+
+
+<!-- ==========================================
+     VOICE ASSISTANT
+========================================== -->
+
+<section class="voice-section">
+
+    <div class="voice-header">
+
+        <div>
+            <h2>🎤 Farmer Voice Assistant</h2>
+
+            <p class="section-description">
+                Ask AgriNethra about the detected crop disease.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="voice-card">
+
+        <div class="voice-status" id="voiceStatus">
+            🎙️ Voice assistant ready
+        </div>
+
+
+        <button
+            id="voiceButton"
+            class="voice-button"
+            type="button"
+        >
+            🎤 Start Speaking
+        </button>
+
+
+        <div class="voice-input-box">
+
+            <label for="voiceText">
+                Your question
+            </label>
+
+            <div
+                id="voiceText"
+                class="voice-text"
+            >
+                Press the microphone and speak your question.
+            </div>
+
+        </div>
+
+
+        <div class="voice-answer-box">
+
+            <h3>🤖 AgriNethra</h3>
+
+            <p id="voiceAnswer">
+                Your answer will appear here.
+            </p>
+
+        </div>
+
+
+        <button
+            id="speakAnswerButton"
+            class="speak-answer-button"
+            type="button"
+        >
+            🔊 Read Answer
+        </button>
+
+    </div>
+
+</section>
+
+<section class="history-section">
+
+    <div class="history-header">
+        <div>
+            <h2>📋 Disease Detection History</h2>
+            <p class="section-description">
+                View your recent crop disease detection results.
+            </p>
+        </div>
+
+        <button id="clearHistoryButton" class="clear-history-button">
+            Clear History
+        </button>
+    </div>
+
+    <div id="historyList" class="history-list">
+
+        <div class="empty-history">
+            <div class="empty-history-icon">🌱</div>
+            <h3>No detection history yet</h3>
+            <p>
+                Your disease detection results will appear here.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="translations.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

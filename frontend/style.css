@@ -1,0 +1,1197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: #f4f8f2;
+
+    color: #243524;
+
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    height: 70px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    border-bottom: 1px solid #dce6d8;
+}
+
+
+.logo {
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: #2e6b3a;
+}
+
+
+.tagline {
+    color: #657565;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+    width: 90%;
+
+    max-width: 950px;
+
+    margin: 45px auto;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.hero h1 {
+    font-size: 42px;
+
+    margin-bottom: 12px;
+
+    color: #214d2a;
+}
+
+
+.hero p {
+    font-size: 17px;
+
+    color: #657565;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   CROP SELECTION
+===================================== */
+
+.crop-section {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.06);
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.crop-section h2 {
+    color: #285f35;
+
+    margin-bottom: 8px;
+}
+
+
+.section-description {
+    color: #718071;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   CROP GRID
+===================================== */
+
+.crop-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+
+.crop-card {
+    border: 2px solid #dbe8d8;
+
+    background: #f8fbf7;
+
+    border-radius: 14px;
+
+    padding: 20px 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    font-family: inherit;
+}
+
+
+.crop-card:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    border-color: #2f7d3c;
+}
+
+
+.crop-card.active {
+    border-color: #2f7d3c;
+
+    background: #eef8ed;
+}
+
+
+.crop-card.disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+
+.crop-icon {
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.crop-name {
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #285f35;
+
+    margin-bottom: 7px;
+}
+
+
+.crop-status {
+    font-size: 12px;
+
+    color: #718071;
+}
+
+
+.crop-status.ready {
+    color: #2f7d3c;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   SELECTED CROP
+===================================== */
+
+.selected-crop {
+    margin-top: 20px;
+
+    padding: 12px;
+
+    background: #f1f8ef;
+
+    border-radius: 9px;
+
+    color: #657565;
+}
+
+
+.selected-crop strong {
+    color: #214d2a;
+}
+
+
+/* =====================================
+   UPLOAD CARD
+===================================== */
+
+.upload-card {
+    background: white;
+
+    max-width: 750px;
+
+    margin: auto;
+
+    padding: 35px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.08);
+
+    text-align: center;
+}
+
+
+.upload-card > h2 {
+    color: #285f35;
+
+    margin-bottom: 10px;
+}
+
+
+.instruction {
+    color: #718071;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   UPLOAD AREA
+===================================== */
+
+.upload-area {
+    border: 2px dashed #9db79f;
+
+    border-radius: 14px;
+
+    padding: 30px;
+
+    background: #f8fbf7;
+}
+
+
+#imageInput {
+    display: none;
+}
+
+
+.upload-button {
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    background: #2f7d3c;
+
+    color: white;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+
+.upload-button:hover {
+    background: #256631;
+}
+
+
+#fileName {
+    margin-top: 12px;
+
+    color: #718071;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.preview-container {
+    margin-top: 25px;
+}
+
+
+#imagePreview {
+    max-width: 100%;
+
+    max-height: 300px;
+
+    border-radius: 12px;
+
+    display: none;
+
+    margin: auto;
+}
+
+
+/* =====================================
+   DETECT BUTTON
+===================================== */
+
+#detectButton {
+    margin-top: 25px;
+
+    padding: 14px 35px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #214d2a;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+#detectButton:hover {
+    background: #173b20;
+}
+
+
+#detectButton:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   LOADING
+===================================== */
+
+#loading {
+    display: none;
+
+    margin-top: 20px;
+
+    color: #55705a;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   RESULT
+===================================== */
+
+#result {
+    display: none;
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background: #f8fbf7;
+
+    border-radius: 15px;
+
+    border: 1px solid #dbe8d8;
+
+    text-align: left;
+}
+
+
+.result-header {
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+.result-header h2 {
+    color: #285f35;
+}
+
+
+/* =====================================
+   DISEASE
+===================================== */
+
+.result-main {
+    text-align: center;
+
+    padding: 18px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+.disease-name {
+    font-size: 24px;
+
+    color: #214d2a;
+
+    margin-bottom: 10px;
+}
+
+
+.disease-name span {
+    margin-right: 8px;
+}
+
+
+.confidence {
+    color: #657565;
+
+    font-size: 16px;
+}
+
+
+/* =====================================
+   SEVERITY
+===================================== */
+
+.severity-box {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    background: #fff3cd;
+
+    margin-bottom: 20px;
+}
+
+
+.severity-box strong {
+    text-transform: uppercase;
+}
+
+
+/* =====================================
+   ADVISORY
+===================================== */
+
+.advisory-section {
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    margin-top: 15px;
+}
+
+
+.advisory-section h3 {
+    color: #285f35;
+
+    margin-bottom: 10px;
+
+    font-size: 17px;
+}
+
+
+.advisory-section p {
+    color: #566656;
+
+    line-height: 1.6;
+}
+
+
+.advisory-section ul {
+    padding-left: 20px;
+
+    color: #566656;
+}
+
+
+.advisory-section li {
+    margin-bottom: 9px;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+
+    padding: 25px;
+
+    color: #718071;
+
+    font-size: 13px;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+
+    .tagline {
+        display: none;
+    }
+
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+
+    .hero p {
+        font-size: 15px;
+    }
+
+
+    .crop-section {
+        padding: 22px 15px;
+    }
+
+
+    .crop-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .upload-card {
+        padding: 25px 18px;
+    }
+
+
+    .disease-name {
+        font-size: 21px;
+    }
+
+
+    .severity-box {
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+
+}
+/* =====================================
+   WEATHER SECTION
+===================================== */
+
+.weather-section {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.06);
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.weather-section h2 {
+    color: #285f35;
+
+    margin-bottom: 8px;
+}
+
+
+.location-button {
+    margin-top: 10px;
+
+    padding: 13px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #2f7d3c;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.location-button:hover {
+    background: #256631;
+}
+
+
+.location-status {
+    margin-top: 12px;
+
+    color: #718071;
+
+    font-size: 14px;
+}
+
+
+/* Weather cards */
+
+.weather-dashboard {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+.weather-card {
+    background: #f8fbf7;
+
+    border: 1px solid #dbe8d8;
+
+    border-radius: 12px;
+
+    padding: 18px 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.weather-icon {
+    font-size: 28px;
+}
+
+
+.weather-card span {
+    display: block;
+
+    font-size: 12px;
+
+    color: #718071;
+
+    margin-bottom: 5px;
+}
+
+
+.weather-card strong {
+    display: block;
+
+    font-size: 18px;
+
+    color: #285f35;
+}
+
+
+/* Risk */
+
+.risk-card {
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: #f8fbf7;
+
+    border-radius: 12px;
+
+    border: 1px solid #dbe8d8;
+}
+
+
+.risk-title {
+    color: #285f35;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+
+.risk-level {
+    display: inline-block;
+
+    padding: 8px 18px;
+
+    border-radius: 20px;
+
+    background: #e9f0e8;
+
+    color: #55705a;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+
+#riskMessage {
+    color: #657565;
+
+    line-height: 1.5;
+}
+
+
+/* Weather mobile */
+
+@media (max-width: 700px) {
+
+    .weather-dashboard {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+/* ============================= */
+/* Disease History */
+/* ============================= */
+
+.history-section {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.history-header h2 {
+    color: #285f35;
+    margin-bottom: 8px;
+}
+
+.clear-history-button {
+    padding: 10px 16px;
+    border: 1px solid #d9dfd8;
+    border-radius: 8px;
+    background: white;
+    color: #657565;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.clear-history-button:hover {
+    background: #f5f8f4;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #dbe8d8;
+    border-radius: 12px;
+    background: #f8fbf7;
+}
+
+.history-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.history-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #e5f1e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.history-disease {
+    font-size: 16px;
+    font-weight: bold;
+    color: #285f35;
+    margin-bottom: 4px;
+}
+
+.history-date {
+    font-size: 12px;
+    color: #7b877b;
+}
+
+.history-confidence {
+    font-weight: bold;
+    color: #285f35;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 35px 20px;
+    border: 1px dashed #cddbc9;
+    border-radius: 12px;
+    background: #fafcf9;
+}
+
+.empty-history-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.empty-history h3 {
+    color: #285f35;
+    margin-bottom: 8px;
+}
+
+.empty-history p {
+    color: #7b877b;
+}
+
+@media (max-width: 700px) {
+
+    .history-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .history-item {
+        align-items: flex-start;
+    }
+
+    .history-confidence {
+        font-size: 14px;
+    }
+}
+/* ==========================================
+   LANGUAGE SELECTOR
+========================================== */
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.language-selector label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #285f35;
+}
+
+.language-selector select {
+    padding: 10px 14px;
+    border: 1px solid #cfdccc;
+    border-radius: 8px;
+    background: white;
+    color: #285f35;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.language-selector select:focus {
+    border-color: #2f7d3c;
+    box-shadow: 0 0 0 2px rgba(47, 125, 60, 0.1);
+}
+
+@media (max-width: 700px) {
+
+    .language-selector {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .language-selector select {
+        flex: 1;
+        max-width: 220px;
+    }
+
+}
+/* ==========================================
+   VOICE ASSISTANT
+========================================== */
+
+.voice-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.voice-header {
+    margin-bottom: 20px;
+}
+
+.voice-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.voice-status {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f1f5f2;
+}
+
+.voice-button {
+    display: block;
+    margin: 0 auto 25px auto;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.voice-button:hover {
+    transform: translateY(-2px);
+}
+
+.voice-button.listening {
+    animation: voicePulse 1.2s infinite;
+}
+
+@keyframes voicePulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.voice-input-box,
+.voice-answer-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f7faf8;
+}
+
+.voice-input-box label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.voice-text {
+    min-height: 40px;
+    line-height: 1.6;
+}
+
+.voice-answer-box h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.voice-answer-box p {
+    line-height: 1.7;
+}
+
+.speak-answer-button {
+    display: block;
+    margin: 20px auto 0 auto;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+/* ==========================================
+   SYSTEM STATUS
+========================================== */
+
+.system-status {
+    width: 90%;
+    max-width: 1100px;
+    margin: 15px auto 0 auto;
+    padding: 12px 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.06);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #28a745;
+    display: inline-block;
+}
+
+
+/* ==========================================
+   MOBILE STATUS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .system-status {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+}
+/* ==========================================
+   SIH DEMO MODE
+========================================== */
+
+.demo-section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.demo-header {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 16px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+.demo-header h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+.demo-button {
+    border: none;
+    border-radius: 12px;
+
+    padding: 13px 24px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.demo-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.demo-status {
+    margin-top: 10px;
+
+    padding: 12px 16px;
+
+    background: #f1f5f2;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+
+    .demo-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .demo-button {
+        width: 100%;
+    }
+}
